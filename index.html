@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Out of Service!</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="frame">
+      <canvas
+        id="game"
+        width="960"
+        height="600"
+        aria-label="Invoice Pursuit: open-world chase to recover overdue payments"
+      ></canvas>
+
+      <section class="hud" aria-live="polite">
+        <div class="hud__block hud__block--score">
+          <span class="hud__label">Case File</span>
+          <span id="score" class="hud__value">0</span>
+        </div>
+        <div class="hud__block">
+          <span class="hud__label">Invoices Signed</span>
+          <span id="invoices" class="hud__value">0</span>
+        </div>
+        <div class="hud__block hud__block--fuel">
+          <span class="hud__label">Retainer Meter</span>
+          <div class="meter">
+            <div id="meter-fill" class="meter__fill"></div>
+          </div>
+        </div>
+        <div class="hud__block">
+          <span class="hud__label">Distance</span>
+          <span id="distance" class="hud__value">0m</span>
+        </div>
+        <div class="hud__block">
+          <span class="hud__label">Best Run</span>
+          <span id="best-score" class="hud__value">0</span>
+        </div>
+        <div class="hud__block hud__block--map">
+          <span class="hud__label">City Grid</span>
+          <canvas id="minimap" width="180" height="180" aria-label="City minimap"></canvas>
+        </div>
+        <button id="support-btn" class="hud__cta">Reactivate Service</button>
+      </section>
+
+      <section id="intro-overlay" class="overlay" data-visible="true">
+        <article class="panel panel--intro">
+          <h1>Invoice Pursuit</h1>
+          <p>
+            The client fled into the neon city with your work and ignored the invoice. Drop into the support cruiser, roam the open grid, and squeeze payment out of them before the retainer runs dry.
+          </p>
+          <section class="panel__story">
+            <h2>Shift Briefing</h2>
+            <ul>
+              <li>Drive with WASD / Arrow keys. Hold <kbd>Shift</kbd> for nitro (consumes retainer).</li>
+              <li>Stay on the client’s tail and collect floating invoice dossiers across town.</li>
+              <li>Avoid roadblocks and construction drones—they drain the retainer fast.</li>
+              <li>Hit the support button when you’re ready to reconnect service—after payment.</li>
+            </ul>
+          </section>
+          <button id="start-btn" class="primary">Start Pursuit</button>
+        </article>
+      </section>
+
+      <section id="gameover-overlay" class="overlay" data-visible="false">
+        <article class="panel panel--wide">
+          <h2>Support Lockout</h2>
+          <p id="gameover-message">
+            They made it to the airport before we could collect. The platform remains offline until invoices are settled.
+          </p>
+          <div class="panel__stats">
+            <div>
+              <span class="panel__label">Case File</span>
+              <span id="final-score" class="panel__value">0</span>
+            </div>
+            <div>
+              <span class="panel__label">Best Run</span>
+              <span id="final-best" class="panel__value">0</span>
+            </div>
+            <div>
+              <span class="panel__label">Invoices Signed</span>
+              <span id="final-invoices" class="panel__value">0</span>
+            </div>
+          </div>
+          <div class="panel__actions">
+            <button id="restart-btn" class="primary">Run It Again</button>
+            <button id="gameover-support" class="ghost">Settle Invoice Now</button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <dialog id="support-dialog">
+      <h2>Need reactivation?</h2>
+      <p>Payment unlocks immediate support. Reach out and we’ll fast-track the paperwork.</p>
+      <a
+        class="primary wide"
+        href="mailto:nosthe27@gmail.com?subject=Invoice%20Settlement&body=Hi%2C%20I%27m%20ready%20to%20pay%20the%20outstanding%20invoice%20and%20restore%20service."
+        >Contact Billing</a
+      >
+      <button id="close-dialog" class="ghost wide">Back to Pursuit</button>
+    </dialog>
+
+    <script src="game.js"></script>
+  </body>
+</html>
